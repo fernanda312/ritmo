@@ -88,3 +88,42 @@ footer p{color:#ccc;margin:10px 0;line-height:1.6}
  .card .row{flex-direction:column}
 }
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:10px}.card h3{font-size:14px}.card .cat{font-size:10px}.price{font-size:15px}.card .row .btn{font-size:11px;padding:11px 4px}.benefits{grid-template-columns:1fr}}
+
+/* ritmo4 — só o pedido: hero sem zoom, nome animado, botões compactos/escondidos, final limpo */
+.hero{position:relative;height:auto;aspect-ratio:1/1;max-height:calc(100svh - 58px)}
+.hero video{object-fit:contain;background:#000}
+.heroname{position:absolute;left:6%;bottom:6%;z-index:2;pointer-events:none;font-family:'Great Vibes',cursive;font-size:clamp(64px,17vw,150px);line-height:1;color:#e9c877;text-shadow:0 3px 22px rgba(0,0,0,.65);animation:ritmoSway 5s ease-in-out infinite}
+.heroname span{display:inline-block;opacity:0;transform:translateY(26px) rotate(-4deg);animation:ritmoLetra .9s cubic-bezier(.2,.9,.25,1.2) forwards;background:linear-gradient(100deg,#b98a2e 20%,#ffe9ad 45%,#d8b25c 65%,#b98a2e 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation-name:ritmoLetra,ritmoBrilho;animation-duration:.9s,4.5s;animation-delay:calc(var(--i,0)*.13s),1s;animation-iteration-count:1,infinite;animation-fill-mode:forwards,none}
+.heroname span:nth-child(1){--i:0}.heroname span:nth-child(2){--i:1}.heroname span:nth-child(3){--i:2}.heroname span:nth-child(4){--i:3}.heroname span:nth-child(5){--i:4}
+.heroname i{display:block;height:3px;margin-top:2px;background:linear-gradient(90deg,#d8b25c,transparent);transform-origin:left;transform:scaleX(0);animation:ritmoLinha 1.4s .7s ease forwards}
+@keyframes ritmoLetra{to{opacity:1;transform:none}}
+@keyframes ritmoBrilho{0%{background-position:110% 0}55%,100%{background-position:-110% 0}}
+@keyframes ritmoLinha{to{transform:scaleX(1)}}
+@keyframes ritmoSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(.6deg) translateY(-5px)}}
+header{padding:7px 14px;gap:10px}.logo{font-size:30px}
+.hnav a{font-size:11px;padding:7px 8px}
+.navbtn{font-size:11px;padding:7px 11px;border-width:1px}
+.btn{font-size:12px;padding:9px 16px;border-width:1px}
+.filters button{font-size:11px;padding:8px 14px;border-width:1px}
+.card .row .btn{padding:8px 6px;font-size:11px}
+.benefits{grid-template-columns:repeat(3,1fr);padding:28px 20px}
+footer{padding:34px 20px 28px}footer .logo{font-size:40px}
+.flinks{gap:4px 14px;margin-top:12px}
+.flinks a{border:0;padding:4px 2px;font-size:11px;opacity:.72}
+.flinks a:hover{background:none;color:#d8b25c;opacity:1}
+.payrow label{padding:10px;font-size:12px;border-width:1px}
+@media(max-width:760px){
+ .logo{font-size:27px}.navbtn{padding:6px 9px;font-size:10px}
+ .hero{height:auto;max-height:none}
+ .benefits{grid-template-columns:1fr;gap:14px;text-align:left}
+ .card .row{flex-direction:row}
+}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.heroname{left:50%;bottom:5%;transform:translateX(-50%);filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+@keyframes ritmoSway{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(.6deg) translateY(-5px)}}
+.marquee{padding:10px 0}.marquee .track{font-size:12px}
+.heroname{font-size:clamp(56px,15vw,130px)}
+.heroname span{padding:0 .12em}
+
+@font-face{font-family:Parisienne;src:url(data:font/woff2;base64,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) format('woff2')}
+.heroname{font-family:Parisienne,cursive}

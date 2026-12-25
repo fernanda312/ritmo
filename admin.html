@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Ritmo</title><meta name="description" content="Colunas, auscultadores e amplificadores Ritmo em Maputo. Pagamento M-Pesa e e-Mola."><link rel="stylesheet" href="style.css?v=ritmo1"></head><body><header><a class="logo" href="index.html">Ritmo</a><nav class="hnav"><a href="index.html#destaques">Destaques</a><a href="index.html#loja">Loja</a><a href="index.html#historia">História</a><a href="chat.html">Chat</a></nav><nav class="actions"><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
+<main class="wrap"><h1>Admin</h1><p id="estado">A verificar sessão…</p><div id="painel"></div></main>
+<footer><div class="logo">Ritmo</div><p>Colunas, auscultadores e amplificadores · Maputo, Moçambique<br>Pagamento M-Pesa e e-Mola · Entrega em Maputo e envio para as províncias</p><div class="flinks"><a href="index.html#loja">Loja</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer>
+<script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js?v=ritmo1"></script>
+<script>
+(async()=>{if(!logado()){estado.innerHTML='Entra com a conta admin. <a href="conta.html?next=admin.html"><u>Entrar</u></a>';return;}
+if(localStorage.ritmo_email!=='rafaelcosta.884@outlook.com'){estado.textContent='Acesso reservado ao admin.';return;}
+estado.textContent='Admin: '+localStorage.ritmo_email;
+try{let o=await api('/rest/v1/site_orders?site=eq.ritmo&order=created_at.desc&limit=50','GET',null,localStorage.ritmo_token);
+let c=await api('/rest/v1/site_chat_messages?site=eq.ritmo&order=created_at.desc&limit=50','GET',null,localStorage.ritmo_token);
+painel.innerHTML='<h2 style="font-family:Archivo;text-transform:uppercase;margin:24px 0 8px">Encomendas</h2>'+((o||[]).map(r=>'<div class="line"><span>'+r.order_number+' — '+r.customer_name+' — '+r.phone+'</span><b>'+fmt(r.total)+' — '+r.status+'</b></div>').join('')||'<p>Sem encomendas.</p>')
++'<h2 style="font-family:Archivo;text-transform:uppercase;margin:36px 0 8px">Chat</h2>'+((c||[]).map(r=>'<div class="line"><span>'+String(r.message).replace(/</g,'&lt;')+'</span><b>'+r.sender+'</b></div>').join('')||'<p>Sem mensagens.</p>');}catch(e){painel.textContent='Erro: '+e.message;}})();
+</script></body></html>

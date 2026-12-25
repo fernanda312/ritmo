@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — Ritmo</title><meta name="description" content="Colunas, auscultadores e amplificadores Ritmo em Maputo. Pagamento M-Pesa e e-Mola."><link rel="stylesheet" href="style.css?v=ritmo1"></head><body><header><a class="logo" href="index.html">Ritmo</a><nav class="hnav"><a href="index.html#destaques">Destaques</a><a href="index.html#loja">Loja</a><a href="index.html#historia">História</a><a href="chat.html">Chat</a></nav><nav class="actions"><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
+<main class="wrap"><div class="prod" id="prod"></div>
+<section style="padding:48px 0 0"><div class="shead"><h2>Também vais gostar</h2><p>Desliza →</p></div><div class="hscroll" id="rel"></div></section></main>
+<footer><div class="logo">Ritmo</div><p>Colunas, auscultadores e amplificadores · Maputo, Moçambique<br>Pagamento M-Pesa e e-Mola · Entrega em Maputo e envio para as províncias</p><div class="flinks"><a href="index.html#loja">Loja</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer>
+<script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js?v=ritmo1"></script>
+<script>
+var id=Number(new URLSearchParams(location.search).get('id')||1);
+var p=window.produtos.find(function(x){return x.id===id})||window.produtos[0];
+document.title=p.nome+' — Ritmo';
+var qty=1;
+function desenhar(){document.getElementById('prod').innerHTML='<div class="ph"><img src="'+p.img+'" alt="'+p.nome+'"></div><div><div class="cat" style="font-family:Archivo;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#8a6d1f">'+p.cat+' · '+p.cor+'</div><h1>'+p.nome+'</h1><div class="price" style="font-size:30px">'+fmt(p.preco)+'</div><p style="line-height:1.65;margin:16px 0">'+p.desc+'</p><div class="specs">'+p.specs.map(function(s){return '<div class="line"><span>'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join('')+'<div class="line"><span>Entrega</span><b>Maputo e províncias</b></div><div class="line"><span>Pagamento</span><b>M-Pesa e e-Mola</b></div><div class="line"><span>Garantia</span><b>1 ano</b></div></div><div class="line"><span>Quantidade <button onclick="mudarQty(-1)">−</button> <b id="q">'+qty+'</b> <button onclick="mudarQty(1)">+</button></span></div><p id="addMsg"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark" onclick="adicionar(p.id,qty)">Encomendar</button><a class="btn gold" href="encomenda.html">Ver encomenda</a><a class="btn ghost" href="chat.html">Perguntar no chat</a></div></div>';}
+function mudarQty(d){qty=Math.max(1,qty+d);document.getElementById('q').textContent=qty;}
+desenhar();
+document.getElementById('rel').innerHTML=window.produtos.filter(function(x){return x.id!==p.id}).slice(0,8).map(card).join('');
+</script></body></html>

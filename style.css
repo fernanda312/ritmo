@@ -157,3 +157,40 @@ body.home .hero::after{height:26%;background:linear-gradient(transparent,rgba(0,
 .btn:active,.navbtn:active,.filters button:active{transform:scale(.94)}
 .card .ph img{transition:transform .7s cubic-bezier(.2,.9,.25,1)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.anim{opacity:1;transform:none}}
+
+
+/* ritmo7 — vídeo novo no hero, nome ao meio animado, botões limpos */
+body.home .hero{height:100svh;min-height:560px;aspect-ratio:auto;max-height:none;background:#000}
+body.home .hero video{width:100%;height:100%;object-fit:cover;object-position:center}
+body.home .hero::after{inset:0;height:auto;background:radial-gradient(ellipse at center,rgba(0,0,0,.42) 0%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.55) 100%),linear-gradient(transparent 62%,rgba(0,0,0,.72));animation:heroBrilho 5s ease-in-out infinite alternate}
+.heroname{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:3;text-align:center;font-size:clamp(76px,21vw,170px);filter:drop-shadow(0 6px 26px rgba(0,0,0,.9))}
+.heroname i{margin:4px auto 0;width:72%}
+@keyframes ritmoSway{0%,100%{transform:translate(-50%,-50%) rotate(-1.4deg) scale(1)}50%{transform:translate(-50%,-53%) rotate(.7deg) scale(1.035)}}
+header{background:rgba(5,5,5,.88);backdrop-filter:blur(14px);padding:9px 16px;gap:10px;flex-wrap:nowrap}
+.hnav{display:none}
+.logo{font-size:30px;margin-right:auto}
+.navbtn{border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;padding:8px 15px;font-size:11px;letter-spacing:.09em}
+.navbtn.alt{background:#d8b25c;border-color:#d8b25c;color:#111}
+.navbtn:hover{background:#fff;color:#111;transform:translateY(-1px)}
+.navbtn.alt:hover{background:#ffe9ad}
+.btn{border:1px solid #111;border-radius:999px;padding:10px 20px;font-size:11px;letter-spacing:.1em;background:#111;color:#fff}
+.btn:hover{background:#d8b25c;border-color:#d8b25c;color:#111;transform:translateY(-1px)}
+.intro .btn,.splittxt .btn{background:#d8b25c;border-color:#d8b25c;color:#111}
+.intro .btn:hover,.splittxt .btn:hover{background:#fff;border-color:#fff}
+.card .row .btn{padding:9px 6px;font-size:10px}
+.card .row .btn.ghost{background:transparent;color:#111;border-color:rgba(0,0,0,.35)}
+.card .row .btn.ghost:hover{background:#111;color:#fff}
+.filters button{border:1px solid rgba(0,0,0,.35);border-radius:999px;padding:8px 16px;font-size:11px}
+.filters button.on,.filters button:hover{background:#111;color:#fff;border-color:#111}
+.flinks a{border:0;border-radius:999px;padding:6px 10px;font-size:11px}
+@media(max-width:760px){header{padding:8px 12px}.logo{font-size:28px}.navbtn{padding:7px 12px;font-size:10px}body.home .hero{height:100svh;min-height:520px}}
+
+.heroname{top:39%;white-space:nowrap;font-size:clamp(62px,17.5vw,150px)}
+.heroname span{padding:0 .015em}
+header{max-width:100vw;overflow:hidden}
+nav.actions{flex:none}
+@media(max-width:760px){.logo{font-size:26px}.navbtn{padding:7px 10px;font-size:9.5px;letter-spacing:.04em}}
+
+html,body{overflow-x:clip}
+body.home .hero{height:min(100svh,152vw);min-height:500px}
+.heroname{top:46%}
